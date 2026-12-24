@@ -1,0 +1,30 @@
+{"id":"mr-001","text":"मला ताप आहे.","gold_symptoms":[{"english_name":"fever","status":"reported","duration":null}],"notes":"Reported symptom."}
+{"id":"mr-002","text":"मला ताप नाही.","gold_symptoms":[{"english_name":"fever","status":"denied","duration":null}],"notes":"Explicit denial."}
+{"id":"mr-003","text":"मला दोन दिवसांपासून खोकला आहे.","gold_symptoms":[{"english_name":"cough","status":"reported","duration":"दोन दिवस"}],"notes":"Duration in Marathi words."}
+{"id":"mr-004","text":"मला डोकेदुखी आणि चक्कर येते.","gold_symptoms":[{"english_name":"headache","status":"reported","duration":null},{"english_name":"dizziness","status":"reported","duration":null}],"notes":"Two symptoms."}
+{"id":"mr-005","text":"छातीत दुखत नाही पण दम लागतो.","gold_symptoms":[{"english_name":"chest pain","status":"denied","duration":null},{"english_name":"breathlessness","status":"reported","duration":null}],"notes":"Contrastive scope."}
+{"id":"mr-006","text":"मला fever आहे आणि cough पण आहे.","gold_symptoms":[{"english_name":"fever","status":"reported","duration":null},{"english_name":"cough","status":"reported","duration":null}],"notes":"Marathi-English code-mixing."}
+{"id":"mr-007","text":"कालपासून पोटात दुखत आहे.","gold_symptoms":[{"english_name":"abdominal pain","status":"reported","duration":"कालपासून"}],"notes":"Relative duration."}
+{"id":"mr-008","text":"तीन दिवसांपासून उलटी होते.","gold_symptoms":[{"english_name":"vomiting","status":"reported","duration":"तीन दिवस"}],"notes":"Duration in words."}
+{"id":"mr-009","text":"मला बहुतेक चक्कर येते.","gold_symptoms":[{"english_name":"dizziness","status":"unclear","duration":null}],"notes":"Uncertainty marker."}
+{"id":"mr-010","text":"कदाचित ताप असेल.","gold_symptoms":[{"english_name":"fever","status":"unclear","duration":null}],"notes":"Uncertain future/possibility."}
+{"id":"mr-011","text":"भूक लागत नाही, पण उलटी नाही.","gold_symptoms":[{"english_name":"loss of appetite","status":"reported","duration":null},{"english_name":"vomiting","status":"denied","duration":null}],"notes":"Two negation scopes."}
+{"id":"mr-012","text":"मला अंगदुखी आणि थकवा आहे.","gold_symptoms":[{"english_name":"body ache","status":"reported","duration":null},{"english_name":"fatigue","status":"reported","duration":null}],"notes":"Multiple symptoms."}
+{"id":"mr-013","text":"श्वास घेण्यास त्रास नाही.","gold_symptoms":[{"english_name":"breathlessness","status":"denied","duration":null}],"notes":"Explicit denial."}
+{"id":"mr-014","text":"नाक वाहतंय आणि sore throat आहे.","gold_symptoms":[{"english_name":"cold","status":"reported","duration":null},{"english_name":"sore throat","status":"reported","duration":null}],"notes":"Code-mixed symptom."}
+{"id":"mr-015","text":"मला पोटदुखी होती का ते कळत नाही.","gold_symptoms":[{"english_name":"abdominal pain","status":"unclear","duration":null}],"notes":"Uncertainty through lack of knowledge."}
+{"id":"mr-016","text":"आठवडाभरापासून कंबरदुखी आहे.","gold_symptoms":[{"english_name":"back pain","status":"reported","duration":"आठवडाभरापासून"}],"notes":"Compound duration phrase; validate rule coverage."}
+{"id":"mr-017","text":"मला headache नाही, fever पण नाही.","gold_symptoms":[{"english_name":"headache","status":"denied","duration":null},{"english_name":"fever","status":"denied","duration":null}],"notes":"Repeated denial."}
+{"id":"mr-018","text":"उलटी झाली नाही पण मळमळ आहे.","gold_symptoms":[{"english_name":"vomiting","status":"denied","duration":null},{"english_name":"nausea","status":"reported","duration":null}],"notes":"Negation before conjunction."}
+{"id":"mr-019","text":"दोन तासांपासून हृदय जोरात धडधडत आहे.","gold_symptoms":[{"english_name":"palpitations","status":"reported","duration":"दोन तास"}],"notes":"Numeric duration in words."}
+{"id":"mr-020","text":"मला rash दिसतोय पण खाज नाही.","gold_symptoms":[{"english_name":"rash","status":"reported","duration":null},{"english_name":"rash","status":"denied","duration":null}],"notes":"Ambiguous dictionary overlap; annotation requires review."}
+{"id":"mr-021","text":"कालपासून मला काहीच त्रास नाही.","gold_symptoms":[],"notes":"No supported symptom explicitly mentioned."}
+{"id":"mr-022","text":"शक्यता आहे की मला सर्दी असेल.","gold_symptoms":[{"english_name":"cold","status":"unclear","duration":null}],"notes":"Possibility scope."}
+{"id":"mr-023","text":"मला weakness जाणवते, fever नाही.","gold_symptoms":[{"english_name":"weakness","status":"reported","duration":null},{"english_name":"fever","status":"denied","duration":null}],"notes":"Code-mixing with local negation."}
+{"id":"mr-024","text":"पाच दिवसांपासून जुलाब आहेत.","gold_symptoms":[{"english_name":"diarrhea","status":"reported","duration":"पाच दिवस"}],"notes":"Plural symptom form."}
+{"id":"mr-025","text":"घसा दुखत नाही आणि खोकलाही नाही.","gold_symptoms":[{"english_name":"sore throat","status":"denied","duration":null},{"english_name":"cough","status":"denied","duration":null}],"notes":"Conjoined denials."}
+{"id":"mr-026","text":"मला चार दिवसांपासून छातीत दुखत आहे, श्वास मात्र ठीक आहे.","gold_symptoms":[{"english_name":"chest pain","status":"reported","duration":"चार दिवस"}],"notes":"Explicitly says breathing is okay; not mapped to breathlessness without symptom phrase."}
+{"id":"mr-027","text":"बहुतेक पोटात दुखतंय, पण खात्री नाही.","gold_symptoms":[{"english_name":"abdominal pain","status":"unclear","duration":null}],"notes":"Ambiguous self-report."}
+{"id":"mr-028","text":"मला सांधेदुखी नाही; मात्र थकवा आहे.","gold_symptoms":[{"english_name":"joint pain","status":"denied","duration":null},{"english_name":"fatigue","status":"reported","duration":null}],"notes":"Semicolon scope boundary."}
+{"id":"mr-029","text":"आजपासून भूक कमी लागते.","gold_symptoms":[{"english_name":"loss of appetite","status":"reported","duration":"आजपासून"}],"notes":"Implicit reduced appetite."}
+{"id":"mr-030","text":"फिट आली होती की फक्त चक्कर होती हे माहीत नाही.","gold_symptoms":[{"english_name":"seizure","status":"unclear","duration":null},{"english_name":"dizziness","status":"unclear","duration":null}],"notes":"Ambiguous alternatives; fluent-speaker adjudication required."}

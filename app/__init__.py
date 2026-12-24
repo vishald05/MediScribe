@@ -1,0 +1,1 @@
+"""MediScribe-MR application package."""
