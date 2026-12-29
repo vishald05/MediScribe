@@ -1,0 +1,2 @@
+{"id":"mr-901","text":"मला खोकला आहे.","gold_symptoms":[{"english_name":"cough","status":"reported","duration":null}],"notes":"Fictional text-only schema example. Unreviewed, no audio."}
+{"id":"mr-902","text":"मला खोकला नाही.","gold_symptoms":[{"english_name":"cough","status":"denied","duration":null}],"notes":"One-word reversal. Unreviewed, no audio."}

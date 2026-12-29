@@ -1,1 +1,7 @@
--e .[models]
+# Windows CPU environment, Python 3.12. Install the matched CPU wheels first.
+.[models,test]
+torch==2.8.0
+torchaudio==2.8.0
+transformers==4.57.6
+onnx==1.20.1
+onnxruntime==1.20.1

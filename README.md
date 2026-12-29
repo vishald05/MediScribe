@@ -1,74 +1,39 @@
 # MediScribe-MR
 
-MediScribe-MR is a research prototype backend that transcribes Marathi doctor/patient audio with Whisper Small and AI4Bharat IndicConformer, extracts explicitly mentioned symptoms into English notes, and flags model disagreements for review. It does **not** diagnose or recommend treatment.
+A local Windows prototype for reviewing Marathi speech as English symptom notes. Use fictional cases only. The reviewer checks the audio and decides what belongs in the note. Approval records a local decision. It carries no clinical validation.
 
-## Setup
+[Setup and troubleshooting](docs/SETUP.md) · [Five-minute viva and demo](docs/VIVA.md) · [Evidence and limitations](docs/EVIDENCE.md)
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-```
+## First run
 
-For real checkpoint inference, install the optional model stack separately. Choose the PyTorch wheel appropriate for the host; the command below illustrates a CPU installation and avoids an accidental CUDA download:
+Extract the entire project to a short local path. Open PowerShell in the folder containing `verify.py` and `start-demo.cmd`. Use Windows x64, Python 3.12–3.14, Node 24 with npm, Edge and FFmpeg on PATH. Keep ports 8000 and 5173 free. Package installation may contact the configured registries.
 
-```bash
-pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-pip install transformers
-```
+~~~powershell
+python -B verify.py
+~~~
 
-Alternatively, `pip install -r requirements-models.txt` installs the generic PyPI model extra; verify its PyTorch/CUDA footprint before using it on a constrained machine.
+This creates a temporary clean install, builds the frontend, runs pytest and a demo benchmark, then drives Edge with isolated fictional accounts and generated audio. Expect a zero exit code. It leaves no installed project environment. To start the persistent demo after verification, run the following in the same project folder.
 
-FFmpeg must be installed and available on `PATH` for browser formats (WebM/MP3/etc.). The adapters decode audio through FFmpeg when `soundfile` cannot handle a container and resample to identical 16 kHz mono PCM before either model receives it.
+~~~powershell
+.\start-demo.cmd
+~~~
 
-## Run
+Create a local alias and private passphrase at the first prompt. Visit [the dashboard](http://127.0.0.1:5173) and check [health](http://127.0.0.1:8000/health) for `demo_mode=true`. Sign in. Choose **Open demo fixture** and **Process clips**. This fixture has no audio. The two scripted transcripts intentionally differ on fever. Review the flag, change fever to denied, retain cough for two days, save, approve and reopen. For a case with playback follow the [audio walkthrough](docs/VIVA.md). Stop with Ctrl+C.
 
-```bash
-uvicorn app.main:app --reload
-pytest -q
-```
+| Path | What it does |
+|---|---|
+| Scripted demo | Every upload receives fictional text independent of its sound. Playback checks source linkage. |
+| [Real inference](docs/SETUP.md#real-inference) | Separate CPU environment, account store and authorized cached checkpoints. No scripted fallback. |
+| [Text evaluation](docs/EVIDENCE.md) | Runs the rule engine on provisional examples without ASR. |
 
-OpenAPI is available at `http://127.0.0.1:8000/docs`.
+## Project status
 
-## Frontend
+- **Implemented** — role-labelled clips, Whisper-led draft, IndicConformer comparison, evidence-linked edits, disagreement review, version history, local access control and revision-checked printing.
+- **Verified locally** — see [checks and measured results](docs/EVIDENCE.md) for the difference between browser automation, simulated failures and earlier real inference. The small synthetic study found shared omissions.
+- **Planned** — independent fictional consultations with adjudicated references and grouped evaluation. Phase 9 remains open. No automatic diagnosis, prescribing, speaker identification or measured time benefit.
 
-The responsive React/Vite client lives in `src/` and uses the real FastAPI routes. Start the backend first, then run:
+## Maintainer guide
 
-```bash
-npm install
-npm run dev
-```
+[Architecture and data lifecycle](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Access and retention](docs/PHASE7.md) · [Testing](docs/PHASE8.md) · [Research outline](docs/PAPER.md)
 
-The Vite client runs at `http://127.0.0.1:5173`. Set `VITE_API_URL` if the backend is hosted elsewhere, for example:
-
-```bash
-VITE_API_URL=http://127.0.0.1:8000 npm run dev
-```
-
-The dashboard supports new consultations, recent consultation status, browser recording, multiple doctor/patient turns, upload, model processing, side-by-side transcripts, source replay, editable notes, disagreement review, explicit approval, and browser print / Save as PDF. The **Open demo fixture** button calls `POST /demo/consultation`; the backend fixture contains the fictional Marathi sentence `मला ताप नाही, पण दोन दिवसांपासून खोकला आहे.` and intentionally gives Whisper a negation-missed draft while IndicConformer preserves the negation. The UI labels this as a demonstration fixture, not a measured model result.
-
-### Demonstration mode
-
-`MEDISCRIBE_DEMO_MODE=true` (the default) uses a deterministic, fictional Marathi fixture: `मला ताप नाही, पण दोन दिवसांपासून खोकला आहे.` It is clearly returned with `is_demo: true` and is not model inference. Set it to `false` to lazily download and load both configured checkpoints. This can require substantial disk, RAM/VRAM, model access and a compatible PyTorch/Transformers installation.
-
-## API examples
-
-```bash
-curl -X POST localhost:8000/consultations -H 'content-type: application/json' -d '{"title":"Fictional demo"}'
-curl -X POST 'localhost:8000/consultations/CONSULTATION_ID/clips?speaker_role=patient' -F 'audio=@sample.webm'
-curl -X POST localhost:8000/consultations/CONSULTATION_ID/process
-curl localhost:8000/consultations/CONSULTATION_ID/notes
-```
-
-Example process response (demo):
-
-```json
-{"consultation_id":"...","transcripts":[{"model":"whisper","transcript":"मला ताप नाही, पण दोन दिवसांपासून खोकला आहे.","is_demo":true}],"notes":[{"english_name":"fever","marathi_phrase":"ताप","status":"denied"},{"english_name":"cough","marathi_phrase":"खोकला","status":"reported","duration":"2 दिवस"}],"disagreements":[]}
-```
-
-## Architecture and safety
-
-`app/models.py` contains lazy, cached official Transformers adapters. `app/nlp.py` is a conservative Unicode-aware dictionary/rule engine. SQLite stores consultations, clips, inference transcripts and reviewed notes. Doctor and patient clips are uploaded separately and every note retains its source clip and model. The Whisper draft is preserved; disagreements are never resolved automatically.
-
-The prototype does not include authentication, encryption, production PHI controls, diarization, automatic diagnosis, prescription generation, medical validation, or benchmark claims. Do not upload real patient information.
+The original snapshot was attributed to vishald05/MediScribe at `7de2fcb351897e507a5e388489075b1216b29137`. The Windows updates were developed in an extracted snapshot. Treat that attribution and `PROGRESS.md` as historical context.

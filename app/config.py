@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     device: Literal["auto", "cpu", "cuda"] = "auto"
     whisper_model: str = "openai/whisper-small"
     indic_model: str = "ai4bharat/indic-conformer-600m-multilingual"
-    max_upload_mb: int = 100
+    max_upload_mb: int = 12
     cors_origins: str = "http://127.0.0.1:5173,http://localhost:5173"
     model_config = SettingsConfigDict(env_prefix="MEDISCRIBE_", env_file=".env", extra="ignore")
 

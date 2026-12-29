@@ -1,0 +1,45 @@
+// Scripted review UI test. Run with the isolated Phase 5 demo server in CODEX_PROGRESS.md.
+const assert = require('node:assert/strict')
+const { chromium } = require('playwright-core')
+
+async function run(browser) {
+  const page = await browser.newPage()
+  page.setDefaultTimeout(8000)
+  const api = 'http://127.0.0.1:8000'
+  assert.equal((await (await page.request.get(api + '/health')).json()).demo_mode, true)
+  await page.goto('http://127.0.0.1:5173')
+  await require('./login.cjs')(page)
+  const button = name => page.getByRole('button', {name, exact:true})
+  await button('Open demo fixture').click()
+  await button('Process clips').click()
+  const approve = button('Approve final note')
+  const add = button('Add to draft')
+  await add.waitFor()
+  assert(await approve.isDisabled())
+  await add.click()
+  assert(await approve.isDisabled())
+  await button('Dismiss reply').click()
+  assert(await approve.isDisabled())
+  await page.getByRole('row').filter({hasText:'cough'}).locator('select').selectOption('denied')
+  for (const flag of await page.getByLabel('I reviewed this flag').all()) await flag.check()
+  assert(await approve.isEnabled())
+  const response = page.waitForResponse(r => r.url().endsWith('/notes/review'))
+  await approve.click()
+  const result = await (await response).json()
+  assert.equal(result.approved, true)
+  const saved = await (await page.request.get(api + '/consultations/' + result.consultation_id + '/notes')).json()
+  assert.equal(saved.notes.find(n => n.unresolved_reply).decision, 'rejected')
+  const cough = saved.notes.find(n => n.english_name === 'cough')
+  assert.equal(cough.source_model, 'indic_conformer')
+  assert.equal(cough.status, 'denied')
+  assert.equal(saved.evidence.find(n => n.evidence_id === cough.evidence_id).status, 'reported')
+  await page.emulateMedia({media:'print'})
+  const print = await page.locator('body').innerText()
+  assert.match(print, /patient: cough \(denied/)
+  assert.doesNotMatch(print, /Unresolved reply/)
+  console.log('Scripted Indic-only addition, pending gate, correction and print passed')
+}
+
+chromium.launch({channel:'msedge'}).then(async browser => {
+  try { await run(browser) } finally { await browser.close() }
+}).catch(error => { console.error(error); process.exitCode = 1 })

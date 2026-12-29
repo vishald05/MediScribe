@@ -1,0 +1,40 @@
+# Proposal only. Keep outside .github/workflows until explicitly authorized.
+name: Local fictional regression checks
+"on":
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      HF_HUB_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.6"
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.18.0"
+      - name: Prepare a job-local FFmpeg executable
+        shell: pwsh
+        run: |
+          $tools = Join-Path $env:RUNNER_TEMP 'mr-media-tools'
+          python -m pip install --only-binary=:all: --no-deps --target $tools imageio-ffmpeg==0.6.0
+          if ($LASTEXITCODE) { exit 1 }
+          $ffmpeg = Get-ChildItem -LiteralPath (Join-Path $tools 'imageio_ffmpeg/binaries') -Filter 'ffmpeg*.exe'
+          if (@($ffmpeg).Count -ne 1) { throw 'Expected one FFmpeg executable' }
+          Copy-Item -LiteralPath $ffmpeg.FullName -Destination (Join-Path $tools 'ffmpeg.exe')
+          Add-Content -LiteralPath $env:GITHUB_PATH -Value $tools
+      - name: Install cleanly, build, test and measure synthetic demo processing
+        shell: pwsh
+        run: python -B verify.py

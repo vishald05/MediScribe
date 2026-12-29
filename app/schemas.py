@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 
 SpeakerRole = Literal["doctor", "patient"]
-SymptomStatus = Literal["reported", "denied", "unclear"]
+SymptomStatus = Literal["reported", "denied", "unclear", "question"]
 
 
 class ConsultationCreate(BaseModel):
@@ -37,6 +37,11 @@ class SymptomEntry(BaseModel):
     speaker_role: SpeakerRole
     source_audio_clip_id: str
     source_model: str
+    evidence_id: str = ""
+    evidence_start: int | None = Field(default=None, ge=0)
+    evidence_end: int | None = Field(default=None, gt=0)
+    decision: Literal["draft", "pending", "rejected"] = "draft"
+    unresolved_reply: bool = False
 
 
 class Disagreement(BaseModel):
@@ -48,6 +53,9 @@ class Disagreement(BaseModel):
 
 
 class ReviewUpdate(BaseModel):
+    revision: int = Field(ge=0, strict=True)
+    run_id: str
+    resolved: list[str] = Field(default_factory=list)
     notes: list[SymptomEntry]
     approved: bool = False
 
@@ -64,4 +72,5 @@ class ProcessingOut(BaseModel):
     consultation_id: str
     transcripts: list[TranscriptOut]
     notes: list[SymptomEntry]
+    evidence: list[SymptomEntry]
     disagreements: list[Disagreement]
